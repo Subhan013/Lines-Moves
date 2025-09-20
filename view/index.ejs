@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lines & Moves Lobby</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e1e1e;
+      color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .lobby {
+      background: #2c2c2c;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      width: 360px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      border: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #c0392b;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    button:hover {
+      background: #a93226;
+    }
+    .room-info {
+      margin-top: 10px;
+      background: #333;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="lobby">
+    <h2>Lines & Moves Lobby</h2>
+
+    <form id="createForm">
+      <input type="text" placeholder="Your Name" name="name" required>
+      <button type="submit">Create Room</button>
+    </form>
+    
+    <form id="joinForm">
+      <input type="text" placeholder="Your Name" name="name" required>
+      <input type="text" placeholder="Room Code" name="room" required>
+      <button type="submit">Join Room</button>
+    </form>
+    
+    <script>
+      const createForm = document.getElementById('createForm');
+      const joinForm = document.getElementById('joinForm');
+    
+      createForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = createForm.name.value.trim();
+        if (!name) return;
+        // Redirect to /game with create=true
+        window.location.href = `/game?name=${encodeURIComponent(name)}&create=true`;
+      });
+    
+      joinForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = joinForm.name.value.trim();
+        const room = joinForm.room.value.trim();
+        if (!name || !room) return;
+        // Redirect to /game using the room code directly
+        window.location.href = `/game?name=${encodeURIComponent(name)}&room=${encodeURIComponent(room)}`;
+      });
+    </script>
+    
+</body>
+</html>
